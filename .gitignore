@@ -1,0 +1,15 @@
+# Python / FastAPI
+__pycache__/
+*.pyc
+.venv/
+*.sqlite3
+
+# Env & secrets
+.env
+*.pem
+
+# OS
+.DS_Store
+
+# Docker
+*.log

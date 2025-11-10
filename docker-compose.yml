@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  api:
+    image: tiangolo/uvicorn-gunicorn-fastapi:python3.11
+    container_name: attendance_api
+    volumes:
+      - ./backend/app:/app/app
+    ports:
+      - "8000:80"
+    restart: always
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    container_name: attendance_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpass
+      POSTGRES_DB: attendance
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: attendance_pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: adminpass
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
